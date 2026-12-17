@@ -13,11 +13,10 @@ class Solution:
         # Sigmoid: σ(z) = 1 / (1 + exp(-z))
         # ReLU: max(0, z)
         # return round(your_answer, 5)
-        value = np.dot(x, w) + b
+        z = np.dot(x, w) + b
+        if activation == 'sigmoid':
+            z = 1 / (1 + np.exp(-z))
+        elif activation == 'relu':
+            z = max(0.0, z)
 
-        if activation == "sigmoid":
-            result = 1 / (1 + np.exp(-value))
-        elif activation == "relu":
-            result = max(0, value)
-        
-        return float(round(result, 5))
+        return np.round(z, 5)
