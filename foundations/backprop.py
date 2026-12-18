@@ -10,18 +10,16 @@ class Solution:
         # b: scalar bias
         # y_true: true target value
         #
-        #
         # Forward: z = dot(x, w) + b, y_hat = sigmoid(z)
-        z = np.dot(x, w) + b
-        y_hat = 1.0 / (1.0 + np.exp(-z))
-
         # Loss: L = 0.5 * (y_hat - y_true)^2
-        L = 0.5 * np.square(y_hat - y_true)
-
         # Return: (dL_dw rounded to 5 decimals, dL_db rounded to 5 decimals)
-        G = (y_hat - y_true) * y_hat * (1 - y_hat)
+        
+        pred = x @ w + b
+        pred = 1.0 / (1.0 + np.exp(-pred))
 
-        G_w = np.round(G * x, 5)
-        G_b = round(G, 5)
+        L = 0.5 * np.square(y_true - pred)
+        
+        g_w = (pred - y_true) * pred * (1 - pred) * x
+        g_b = (pred - y_true) * pred * (1 - pred)
 
-        return (G_w, G_b)
+        return (np.round(g_w, 5), np.round(g_b, 5))
